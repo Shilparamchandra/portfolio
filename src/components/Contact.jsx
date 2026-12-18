@@ -49,7 +49,7 @@ export default function Contact() {
       </div>
 
       <footer className="footer container">
-        <span>© {new Date().getFullYear()} Shilpa R · {profile.location}</span>
+        <span>© {new Date().getFullYear()} Shilpa Ramachandra · {profile.location}</span>
         <Star className="footer-star spin" />
         <div className="footer-links">
           <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">

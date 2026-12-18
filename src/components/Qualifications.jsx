@@ -27,7 +27,7 @@ export default function Qualifications() {
       <div className="container quals-grid">
         <div className="quals-visual">
           <Reveal className="quals-photo" y={60}>
-            <img src="/img/workspace.webp" alt="Shilpa at work on her laptop in a café" loading="lazy" />
+            <img src="/img/workspace.webp" alt="Shilpa Ramachandra at work on her laptop in a café" loading="lazy" />
           </Reveal>
           <Star className="quals-star spin" />
         </div>

@@ -1,6 +1,6 @@
-# Shilpa R — Portfolio
+# Shilpa Ramachandra — Portfolio
 
-React + Vite portfolio for Shilpa R, Lead Designer (Marketing & Branding).
+React + Vite portfolio for Shilpa Ramachandra, Lead Designer (Marketing & Branding).
 
 ```bash
 npm install

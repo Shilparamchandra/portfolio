@@ -45,7 +45,7 @@ export default function Nav() {
     <>
       <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
         <a href="#top" className="nav-logo" onClick={(e) => go(e, '#top')}>
-          SHILPA R<span className="nav-logo-dot" />
+          SHILPA RAMACHANDRA<span className="nav-logo-dot" />
         </a>
         <nav className="nav-links" aria-label="Primary">
           {links.map((l) => (

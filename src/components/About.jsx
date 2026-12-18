@@ -52,11 +52,11 @@ export default function About() {
 
         <Reveal className="about-visual" y={60}>
           <div className="about-frame">
-            <motion.img src="/img/portrait.webp" alt="Portrait of Shilpa" style={{ y: imgY }} loading="lazy" />
+            <motion.img src="/img/portrait.webp" alt="Portrait of Shilpa Ramachandra" style={{ y: imgY }} loading="lazy" />
           </div>
           <Star className="about-star spin" />
           <div className="about-badge">
-            <span className="script">Shilpa</span>
+            <span className="script">Shilpa Ramachandra</span>
             <small>Creative · Brand · Strategy</small>
           </div>
         </Reveal>

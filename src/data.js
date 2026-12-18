@@ -1,7 +1,7 @@
 // All portfolio content lives here — edit this file to update the site.
 
 export const profile = {
-  name: 'Shilpa R',
+  name: 'Shilpa Ramachandra',
   fullName: 'Shilpa Ramachandra',
   title: 'Lead Designer',
   roles: ['Marketing & Branding', 'Creative & Brand Management'],
@@ -11,17 +11,17 @@ export const profile = {
   email: 'shilparamachandra05@gmail.com',
   phone: '+91 9148818133',
   linkedin: 'https://www.linkedin.com/in/shilpa-ramachandra-619183274/',
-  instagram: 'https://www.instagram.com/macawbystories/',
+  instagram: 'https://www.instagram.com/shilpa_ramchandra_/',
 }
 
 export const about = {
   intro:
-    "I'm Shilpa, a Lead Designer in Marketing & Branding based in Bangalore. I lead the creative function across a family of F&B brands at Eatrepeat — including brands in Dubai — owning everything from identity systems to the next Reel.",
+    "I'm Shilpa Ramachandra, a Lead Designer in Marketing & Branding based in Bangalore. I lead the creative function across a family of F&B brands at Eatrepeat — including brands in Dubai — owning everything from identity systems to the next Reel.",
   body:
     'I started as a graphic designer and was promoted to lead the creative team. I pair design craft with a marketing mindset: every menu, event creative and campaign has to look right and also bring people through the door.',
   stats: [
     { value: 2, suffix: '+', label: 'Years in F&B branding' },
-    { value: 8, suffix: '', label: 'Instagram handles managed' },
+    { value: 20, suffix: '', label: 'Instagram handles managed' },
     { value: 4, suffix: '', label: 'Brand websites shipped' },
     { value: 2, suffix: '', label: 'Countries — India & UAE' },
   ],
@@ -58,6 +58,16 @@ export const services = [
     title: 'Brochures & Collateral',
     text: 'Brochures and marketing collateral, plus budget planning across design and marketing projects.',
   },
+  {
+    no: '07',
+    title: 'Figma, Websites & Mobile Apps',
+    text: 'UI design in Figma for websites and mobile apps, from wireframes to polished, developer-ready screens.',
+  },
+  {
+    no: '08',
+    title: 'AI Video & Images',
+    text: 'Creating AI-generated videos and images for campaigns, reels and social content.',
+  },
 ]
 
 export const instagram = [
@@ -69,6 +79,18 @@ export const instagram = [
   { handle: 'storiesbrewery.blr', name: 'Stories Brewery', tag: 'Brewery · Bengaluru' },
   { handle: 'theblackpearlchennai', name: 'The Black Pearl', tag: 'Restaurant · Chennai' },
   { handle: 'bhargavi_vikyathi', name: 'Bhargavi Vikyathi', tag: 'Fashion & design' },
+  { handle: 'phithebrewery', name: 'Phi The Brewery', tag: 'Brewery · Bengaluru' },
+  { handle: 'drs.chennai', name: 'Dr. Sheesha – Chennai', tag: 'Hookah lounge · Chennai' },
+  { handle: 'dream_switch_productions', name: 'Dream Switch Productions', tag: 'Events & productions · Bengaluru' },
+  { handle: 'mahaholiblr', name: 'Maha Holi', tag: 'Holi festival · Bengaluru' },
+  { handle: 'favonproductions', name: 'Favon Productions', tag: 'Event production · Bengaluru' },
+  { handle: 'storiesbarandkitchen_hsr', name: 'Stories Bar & Kitchen – HSR', tag: 'Bar & kitchen · HSR, Bengaluru' },
+  { handle: 'drsheeshadxb', name: 'Dr. Sheesha – Dubai', tag: 'Hookah lounge · Dubai' },
+  { handle: 'cream.hub', name: 'Creamhub', tag: 'Desserts · Karkala & Udupi' },
+  { handle: 'mashriq_mandi', name: 'Mashriq Mandi', tag: 'Arabian mandi · Bengaluru' },
+  { handle: 'scoobydesignsofficial', name: 'Scooby Designs', tag: 'Digital marketing agency' },
+  { handle: 'dandiyamahautsav', name: 'Dandiya Maha Utsav', tag: 'Navratri festival · Whitefield' },
+  { handle: 'gvl_designer_studio', name: 'GVL Designer Studio', tag: 'Bridal & occasion wear · Bengaluru' },
 ]
 
 export const websites = [
@@ -162,7 +184,7 @@ export const education = [
 
 export const additional = ['Rotaract Volunteer', 'Civil Defence Member']
 
-// Brands Shilpa has designed for (white logos in /public/brands, ratio = width ÷ height).
+// Brands Shilpa Ramachandra has designed for (white logos in /public/brands, ratio = width ÷ height).
 export const brands = [
   { name: 'Stories Brewery & Kitchen', logo: '/brands/stories.webp', ratio: 2.08 },
   { name: 'Macaw by Stories', logo: '/brands/macaw.webp', ratio: 0.72 },

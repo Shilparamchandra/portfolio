@@ -3,7 +3,11 @@
 // src/instagram-data.json, so the phone mockups render the same grid on every
 // device without depending on an iframe.
 //
-// Usage: npm run snapshot:instagram
+// Also fills in profile details (name, counts, bio, avatar) for any handle that
+// doesn't have them yet, from the public profile page's metadata.
+//
+// Usage: npm run snapshot:instagram                 (every handle in src/data.js)
+//        npm run snapshot:instagram -- handle1 ...  (only these handles)
 //   (first time only: npx playwright install chromium)
 
 import { chromium } from 'playwright'
@@ -20,6 +24,8 @@ const TILE_WIDTH = 360
 const data = JSON.parse(await fs.readFile(dataFile, 'utf8'))
 const { instagram } = await import(path.join(root, 'src/data.js'))
 await fs.mkdir(outDir, { recursive: true })
+const only = process.argv.slice(2)
+const targets = instagram.filter(({ handle }) => !only.length || only.includes(handle))
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 360, height: 900 } })
@@ -44,7 +50,38 @@ async function toWebp(buffer, contentType) {
   )
 }
 
-for (const { handle } of instagram) {
+// "3,620 Followers, 2 Following, 8 Posts - @handle on Instagram: \"bio\"" + og:title "Full Name (@handle) • …"
+async function fetchProfile(handle) {
+  await page.goto(`https://www.instagram.com/${handle}/`, { waitUntil: 'domcontentloaded', timeout: 45000 })
+  await page.waitForTimeout(2500)
+  const meta = await page.evaluate(() => {
+    const get = (sel) => document.querySelector(sel)?.getAttribute('content') || ''
+    return { desc: get('meta[name="description"]'), title: get('meta[property="og:title"]'), image: get('meta[property="og:image"]') }
+  })
+  const counts = meta.desc.match(/([\d.,]+[KMB]?) Followers, ([\d.,]+[KMB]?) Following, ([\d.,]+[KMB]?) Posts/i)
+  if (!counts) throw new Error('profile metadata not found')
+  const bio = (meta.desc.match(/on Instagram: "([\s\S]*)"\s*$/) || [])[1] || ''
+  const fullName = meta.title.split('(@')[0].trim()
+  let avatar
+  if (meta.image) {
+    const res = await page.request.get(meta.image)
+    if (res.ok()) {
+      await fs.writeFile(path.join(root, 'public/instagram', `${handle}.jpg`), await res.body())
+      avatar = `/instagram/${handle}.jpg`
+    }
+  }
+  return { fullName, followers: counts[1], following: counts[2], posts: counts[3], bio, avatar }
+}
+
+for (const { handle } of targets) {
+  if (!data[handle]?.avatar) {
+    try {
+      data[handle] = { ...(data[handle] || {}), ...(await fetchProfile(handle)) }
+      console.log(`${handle}: profile ${data[handle].followers} followers`)
+    } catch (err) {
+      console.warn(`${handle}: profile failed (${err.message})`)
+    }
+  }
   try {
     await page.goto(`https://www.instagram.com/${handle}/embed/`, { waitUntil: 'load', timeout: 45000 })
     await page.waitForTimeout(4000)

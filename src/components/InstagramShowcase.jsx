@@ -91,8 +91,8 @@ export default function InstagramShowcase() {
           <SectionTag>Case study · Social</SectionTag>
           <SplitHeading text="INSTAGRAM FEEDS" className="display" />
           <Reveal as="p" className="section-sub" delay={0.15}>
-            Live profiles I design and run content for, across restaurants, breweries and lounges in Bengaluru, Chennai
-            and Dubai. Tap the centre phone to scroll its feed.
+            Live profiles I design and run content for: restaurants, breweries, lounges, festivals, production houses
+            and fashion labels across Bengaluru, Chennai and Dubai. Tap the centre phone to scroll its feed.
           </Reveal>
         </div>
       </div>

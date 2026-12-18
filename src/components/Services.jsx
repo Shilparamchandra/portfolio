@@ -22,7 +22,7 @@ export default function Services() {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.9, ease, delay: (i % 3) * 0.1 }}
+              transition={{ duration: 0.9, ease, delay: (i % 4) * 0.1 }}
             >
               <span className="service-no">{s.no}</span>
               <h3>{s.title}</h3>
